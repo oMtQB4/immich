@@ -744,6 +744,8 @@ export type CalendarHeatmapResponseDto = {
 };
 export type AlbumsResponse = {
     defaultAssetOrder: AssetOrder;
+    /** Character that splits album names into nested groups, empty to disable */
+    nestingSeparator: string;
 };
 export type AppriseNotificationsResponse = {
     /** Whether to receive Apprise notifications for album invites */
@@ -843,6 +845,8 @@ export type UserPreferencesResponseDto = {
 };
 export type AlbumsUpdate = {
     defaultAssetOrder?: AssetOrder;
+    /** Character that splits album names into nested groups, empty to disable */
+    nestingSeparator?: string;
 };
 export type AppriseNotificationsUpdate = {
     /** Whether to receive Apprise notifications for album invites */

@@ -5,10 +5,12 @@
   interface Props {
     items: TreeNode[];
     icon: string;
-    href: (path: string) => string;
+    href: (path: string, item: TreeNode) => string;
+    /** Optional count rendered under the label, e.g. the number of albums below a node. */
+    getCount?: (item: TreeNode) => number;
   }
 
-  let { items, icon, href }: Props = $props();
+  let { items, icon, href, getCount }: Props = $props();
 </script>
 
 {#if items.length > 0}
@@ -19,13 +21,16 @@
     {#each items as item}
       <a
         class="flex flex-col place-items-center gap-2 rounded-xl px-4 py-2 text-center hover:bg-immich-primary/10 dark:hover:bg-immich-primary/40"
-        href={href(item.value)}
+        href={href(item.value, item)}
         title={item.value}
       >
         <Icon {icon} class="text-primary" size="64" />
         <p class="w-full overflow-clip text-sm text-nowrap text-ellipsis whitespace-pre-wrap dark:text-gray-200">
           {item.value}
         </p>
+        {#if getCount}
+          <p class="text-xs text-gray-500 dark:text-gray-400">{getCount(item)}</p>
+        {/if}
       </a>
     {/each}
   </div>
