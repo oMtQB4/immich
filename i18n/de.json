@@ -577,6 +577,8 @@
   "albums_default_sort_order": "Standard Album Sortierung",
   "albums_default_sort_order_description": "Sortierreihenfolge der Dateien bei der Erstellung neuer Alben.",
   "albums_feature_description": "Sammlung an Alben die mit anderen Benutzern geteilt werden können.",
+  "albums_nesting_separator": "Trennzeichen für verschachtelte Alben",
+  "albums_nesting_separator_description": "Einzelnes Zeichen, das Albumnamen in verschachtelte Gruppen teilt. Mit \"/\" erscheint \"Urlaube/2013-11 USA\" zum Beispiel in der Gruppe \"Urlaube\". Leer lassen, um alle Alben in einer flachen Liste zu zeigen.",
   "albums_on_device_count": "Alben auf dem Gerät ({count})",
   "all": "Alle",
   "all_albums": "Alle Alben",
