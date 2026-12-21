@@ -1,7 +1,9 @@
+import { authManager } from '#lib/managers/auth-manager.svelte.ts';
 import { Route } from '#lib/route.ts';
 import { sidebarStore } from '#lib/stores/sidebar.svelte.ts';
 import { factory } from '#test/unit/factories.ts';
 import { test } from '#test/unit/fixtures.ts';
+import { AssetOrder } from '@immich/sdk';
 import { expect } from 'vitest';
 import { page } from 'vitest/browser';
 import Page from './+page.svelte';
@@ -73,4 +75,38 @@ test('sidebar left open closes again when a narrow page renders', async ({ rende
 
   expect(sidebarStore.isOpen).toBe(false);
   await page.viewport(1280, 720);
+});
+
+test('groups albums into folders when a nesting separator is set', async ({ data, render, app }) => {
+  authManager.setPreferences(
+    factory.preferences({ albums: { defaultAssetOrder: AssetOrder.Desc, nestingSeparator: '/' } }),
+  );
+  data.addAlbums(factory.album({ albumName: 'Urlaube/2013 USA' }));
+  data.addAlbums(factory.album({ albumName: 'Urlaube/2016 Italien' }));
+  data.addAlbums(factory.album({ albumName: 'Familie' }));
+
+  await render(Page, load);
+
+  const folder = page.getByTitle('Urlaube', { exact: true });
+  await expect.element(folder).toHaveAttribute('href', Route.albums({ path: 'Urlaube' }));
+  await expect.element(folder).toBeVisible();
+  expect(folder.element().textContent).toContain('2');
+  await expect.element(app.albums.card('Familie')).toBeVisible();
+  await expect.element(app.albums.card('Urlaube/2013 USA')).not.toBeInTheDocument();
+});
+
+test('a folder shows its albums under their short names', async ({ data, router, render, app }) => {
+  authManager.setPreferences(
+    factory.preferences({ albums: { defaultAssetOrder: AssetOrder.Desc, nestingSeparator: '/' } }),
+  );
+  data.addAlbums(factory.album({ albumName: 'Urlaube/2013 USA' }));
+  data.addAlbums(factory.album({ albumName: 'Familie' }));
+
+  await router.goto(Route.albums({ path: 'Urlaube' }));
+  await render(Page, load);
+
+  const card = app.albums.card('Urlaube/2013 USA');
+  await expect.element(card).toBeVisible();
+  expect(card.element().textContent).toContain('2013 USA');
+  await expect.element(app.albums.card('Familie')).not.toBeInTheDocument();
 });

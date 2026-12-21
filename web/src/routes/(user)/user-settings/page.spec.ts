@@ -520,7 +520,7 @@ test('saves the feature settings', async ({ router, render, settle, api, app }) 
 
   expect(api.updateMyPreferences).toHaveBeenCalledWith({
     body: {
-      albums: { defaultAssetOrder: AssetOrder.Desc },
+      albums: { defaultAssetOrder: AssetOrder.Desc, nestingSeparator: '' },
       folders: { enabled: false, sidebarWeb: false },
       memories: { enabled: true, duration: 5, sidebarWeb: false },
       people: { enabled: true, sidebarWeb: false, minimumFaces: 3, updateStrategy: PersonUpdateStrategy.Everyone },

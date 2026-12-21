@@ -27,7 +27,6 @@
   import { groupBy } from 'lodash-es';
   import { onMount, type Snippet } from 'svelte';
   import { t } from 'svelte-i18n';
-  import { goto } from '$app/navigation';
 
   interface Props {
     ownedAlbums?: AlbumResponseDto[];
@@ -198,7 +197,7 @@
     items={currentNode.children}
     icon={mdiFolderMultipleImage}
     getCount={(node) => node.albumCount}
-    onClick={(node) => goto(getNestingLink(node.path))}
+    href={(_, node) => getNestingLink(node.path)}
   />
 {/if}
 

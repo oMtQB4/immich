@@ -14,6 +14,7 @@ RemoteAlbum _album(String name) => RemoteAlbum(
   assetCount: 0,
   ownerName: 'owner',
   isShared: false,
+  isPinned: false,
 );
 
 void main() {
